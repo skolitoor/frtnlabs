@@ -2,7 +2,6 @@
   "plugins": [
     {
       "nome": "Loja de Itens",
-      "exemplo": true,
       "gratis": false,
       "preco": "",
       "download": "",
@@ -22,11 +21,11 @@
       ],
       "compat": "AMX Mod X 1.9+ · ReAPI",
       "icone": "",
-      "imagens": []
+      "imagens": [],
+      "exemplo": true
     },
     {
       "nome": "Anúncios no Chat",
-      "exemplo": true,
       "gratis": true,
       "preco": "",
       "download": "",
@@ -44,11 +43,11 @@
       ],
       "compat": "AMX Mod X 1.8.2+",
       "icone": "",
-      "imagens": []
+      "imagens": [],
+      "exemplo": true
     },
     {
       "nome": "Sistema VIP",
-      "exemplo": true,
       "gratis": false,
       "preco": "",
       "download": "",
@@ -68,7 +67,31 @@
       ],
       "compat": "AMX Mod X 1.9+ · ReAPI",
       "icone": "",
-      "imagens": []
+      "imagens": [],
+      "exemplo": true
+    },
+    {
+      "nome": "Sistema de Ping",
+      "gratis": false,
+      "preco": "R$ 5,00",
+      "download": "",
+      "versao": "2.01",
+      "atualizado": "01/12/2026",
+      "resumo": "O sistema de ping é um plugin de AMX Mod X para o seu servidor de CS 1.6, inspirado no ping do CS2.",
+      "descricao": "- Como usar\n\nO player faz o bind no console: \"bind \"TECLA\" marcar\". Não dá pra usar ping, porque esse comando já existe no motor do CS.\nDepois é só mirar e apertar a tecla selecionada.\n\n- O que acontece\n\nMirando num inimigo: aparece um ícone vermelho de alerta (!) onde ele estava.\nMirando num lugar: aparece um ícone amarelo de localização no ponto.\nO ícone fica uns 6 segundos no mapa, deve aparecer atrás das paredes e tem sempre o mesmo tamanho na tela.\nEmbaixo do ícone aparece a distância (ex: 23m). Se o ping estiver fora da tela, aparece uma seta na borda apontando pra ele.\nSó o seu time vê. Também tem aviso no chat e um som de \"blip\".\nCada player tem um ping por vez, e o novo substitui o anterior. Os pings somem quando começa um round novo.",
+      "recursos": [],
+      "comandos": [
+        "amx_ping_cooldown",
+        "amx_ping_time",
+        "amx_ping_sound",
+        "amx_ping_scale",
+        "amx_ping_label",
+        "amx_ping_aspect"
+      ],
+      "compat": "AMX Mod X 1.9, 1.10 ou mais novo",
+      "icone": "",
+      "imagens": [],
+      "exemplo": false
     }
   ],
   "armas": [
