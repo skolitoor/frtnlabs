@@ -166,6 +166,17 @@ collections:
                       field: { name: item, label: Item, widget: string }
                     - { name: compat, label: "Compatibilidade (Russo)", widget: string, required: false }
 
+      # ---------------- TEMA / DECORAÇÃO ----------------
+      - name: tema
+        label: Tema / Decoração
+        file: data/tema.json
+        format: json
+        fields:
+          - { name: natal, label: "🎄 Tema de Natal ligado (desligue para tirar toda a decoração)", widget: boolean, default: false }
+          - { name: neve, label: "❄️ Neve caindo", widget: boolean, default: true }
+          - { name: luzes, label: "💡 Luzinhas piscando embaixo do menu", widget: boolean, default: true }
+          - { name: gorro, label: "🎅 Gorrinho de Papai Noel na logo", widget: boolean, default: true }
+
       # ---------------- CONTATOS ----------------
       - name: contato
         label: Contatos
