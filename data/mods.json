@@ -25,52 +25,6 @@
       "exemplo": true
     },
     {
-      "nome": "Anúncios no Chat",
-      "gratis": true,
-      "preco": "",
-      "download": "",
-      "versao": "1.2",
-      "atualizado": "26/11/2026",
-      "resumo": "Mostra mensagens automáticas no chat (Discord, regras, site) de tempos em tempos.",
-      "descricao": "Mensagens coloridas que rodam em sequência, com intervalo configurável.",
-      "recursos": [
-        "Lista de mensagens em .txt",
-        "Cores no chat",
-        "Intervalo por cvar"
-      ],
-      "comandos": [
-        "amx_anuncio_tempo 60 — intervalo em segundos"
-      ],
-      "compat": "AMX Mod X 1.8.2+",
-      "icone": "",
-      "imagens": [],
-      "exemplo": true
-    },
-    {
-      "nome": "Sistema VIP",
-      "gratis": false,
-      "preco": "",
-      "download": "",
-      "versao": "2.0",
-      "atualizado": "26/11/2026",
-      "resumo": "VIP com tag no placar, armas iniciais, HP/colete extra e skins exclusivas para quem apoia o servidor.",
-      "descricao": "Benefícios configuráveis e lista de VIPs com data de expiração.",
-      "recursos": [
-        "Tag VIP no placar e no chat",
-        "Kit de armas por round",
-        "Skins exclusivas",
-        "Expiração automática"
-      ],
-      "comandos": [
-        "say /vip — menu VIP",
-        "amx_addvip <steamid> <dias> — admin"
-      ],
-      "compat": "AMX Mod X 1.9+ · ReAPI",
-      "icone": "",
-      "imagens": [],
-      "exemplo": true
-    },
-    {
       "nome": "Sistema de Ping",
       "gratis": false,
       "preco": "R$ 5,00",
