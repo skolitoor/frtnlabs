@@ -43,9 +43,25 @@
         "amx_ping_aspect"
       ],
       "compat": "AMX Mod X 1.9, 1.10 ou mais novo",
-      "icone": "",
-      "imagens": [],
-      "exemplo": false
+      "icone": "/img/uploads/20261203110922_1.jpg",
+      "imagens": [
+        {
+          "src": "/img/uploads/20261203110922_1.jpg",
+          "titulo": "Ping Normal",
+          "pov": true
+        },
+        {
+          "src": "/img/uploads/20261203111217_1.jpg",
+          "titulo": "Inimigo avistado",
+          "pov": true
+        },
+        {
+          "src": "/img/uploads/20261203111210_1.jpg",
+          "titulo": "Inimigo avistado",
+          "pov": true
+        }
+      ],
+      "exemplo": true
     }
   ],
   "armas": [
