@@ -33,7 +33,8 @@
             "Coins for kills and headshots",
             "Colored chat messages",
             "VIP support with discount"
-          ]
+          ],
+          "compat": ""
         },
         "ru": {
           "nome": "Магазин предметов",
@@ -44,7 +45,8 @@
             "Монеты за убийства и хедшоты",
             "Цветные сообщения в чате",
             "Поддержка VIP со скидкой"
-          ]
+          ],
+          "compat": ""
         }
       }
     },
@@ -102,6 +104,39 @@
           "compat": "AMX Mod X 1.9, 1.10 или новее"
         }
       }
+    },
+    {
+      "nome": "Sua logo em 3D",
+      "gratis": false,
+      "preco": "R$ 10,00",
+      "download": "",
+      "versao": "N/A",
+      "atualizado": "N/A",
+      "resumo": "Logo 3D no jogo: a marca do seu servidor em 3D dentro do CS 1.6.",
+      "descricao": "Transformo a logo do seu servidor em um modelo 3D para você colocar no CS 1.6 e deixar sua identidade em destaque. Feito sob encomenda, com as cores e o estilo do seu servidor. Manda sua logo e vamos dar vida a ela!",
+      "recursos": [],
+      "comandos": [],
+      "compat": "AMX Mod X 1.9, 1.10 ou mais novo",
+      "icone": "/img/uploads/d355ec19-4f77-44dc-bf0c-6807a49939b2.jpeg",
+      "imagens": [
+        {
+          "src": "/img/uploads/d355ec19-4f77-44dc-bf0c-6807a49939b2.jpeg",
+          "titulo": "1",
+          "pov": false
+        },
+        {
+          "src": "/img/uploads/917a5eac-920d-4ccf-b418-dcea033265dc.jpeg",
+          "titulo": "2",
+          "pov": false
+        },
+        {
+          "src": "/img/uploads/f43ec405-b11c-4511-b231-6602b5b64c1d.jpeg",
+          "titulo": "3",
+          "pov": false
+        }
+      ],
+      "exemplo": false,
+      "traducoes": null
     }
   ],
   "armas": [
