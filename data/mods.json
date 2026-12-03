@@ -1,0 +1,129 @@
+{
+  "plugins": [
+    {
+      "nome": "Loja de Itens",
+      "exemplo": true,
+      "gratis": false,
+      "preco": "",
+      "download": "",
+      "versao": "1.0",
+      "atualizado": "26/11/2026",
+      "resumo": "Loja in-game com menu bonito: players compram itens, armas e vantagens usando moedas ganhas por kill.",
+      "descricao": "Menu de loja configurável por arquivo .ini, sem precisar mexer no código.\n\nMoedas por kill, headshot e vitória de round, com valores ajustáveis por cvar.",
+      "recursos": [
+        "Itens configuráveis por .ini",
+        "Moedas por kill e headshot",
+        "Mensagens coloridas no chat",
+        "Suporte a VIP com desconto"
+      ],
+      "comandos": [
+        "say /loja — abre o menu",
+        "amx_givecoins <nick> <qtd> — admin"
+      ],
+      "compat": "AMX Mod X 1.9+ · ReAPI",
+      "icone": "",
+      "imagens": []
+    },
+    {
+      "nome": "Anúncios no Chat",
+      "exemplo": true,
+      "gratis": true,
+      "preco": "",
+      "download": "",
+      "versao": "1.2",
+      "atualizado": "26/11/2026",
+      "resumo": "Mostra mensagens automáticas no chat (Discord, regras, site) de tempos em tempos.",
+      "descricao": "Mensagens coloridas que rodam em sequência, com intervalo configurável.",
+      "recursos": [
+        "Lista de mensagens em .txt",
+        "Cores no chat",
+        "Intervalo por cvar"
+      ],
+      "comandos": [
+        "amx_anuncio_tempo 60 — intervalo em segundos"
+      ],
+      "compat": "AMX Mod X 1.8.2+",
+      "icone": "",
+      "imagens": []
+    },
+    {
+      "nome": "Sistema VIP",
+      "exemplo": true,
+      "gratis": false,
+      "preco": "",
+      "download": "",
+      "versao": "2.0",
+      "atualizado": "26/11/2026",
+      "resumo": "VIP com tag no placar, armas iniciais, HP/colete extra e skins exclusivas para quem apoia o servidor.",
+      "descricao": "Benefícios configuráveis e lista de VIPs com data de expiração.",
+      "recursos": [
+        "Tag VIP no placar e no chat",
+        "Kit de armas por round",
+        "Skins exclusivas",
+        "Expiração automática"
+      ],
+      "comandos": [
+        "say /vip — menu VIP",
+        "amx_addvip <steamid> <dias> — admin"
+      ],
+      "compat": "AMX Mod X 1.9+ · ReAPI",
+      "icone": "",
+      "imagens": []
+    }
+  ],
+  "armas": [
+    {
+      "nome": "Texturização de Armas Personalizada",
+      "servico": true,
+      "gratis": false,
+      "preco": "",
+      "download": "",
+      "resumo": "Sua própria arma no CS 1.6: skin exclusiva com seu nome, sua logo ou a identidade do seu servidor.",
+      "descricao": "Quer ter uma arma que ninguém mais tem? Eu crio a skin do zero, do jeito que você imaginar: com o seu nick, a logo do seu clã, um tema (anime, Natal, Halloween, dourado de luxo...) ou as cores e o nome do seu servidor.\n\nPara servidores, dá pra montar um pacote completo com a identidade da casa em armas, faca, granadas, luvas e braços — os players reconhecem o servidor só de olhar pra arma.\n\nVocê acompanha o processo pelo WhatsApp ou Discord, aprova as prévias e recebe os arquivos prontos para instalar.",
+      "recursos": [
+        "Textura criada sob medida",
+        "Luvas e braços combinando (opcional)",
+        "Prévias para aprovação antes da entrega",
+        "Arquivos .mdl prontos para o jogo ou servidor"
+      ],
+      "compat": "CS 1.6 (Steam e Non-Steam) · servidores AMX Mod X / ReHLDS",
+      "imagens": [
+        {
+          "src": "/img/ak47-roxa-adm.png",
+          "titulo": "AK-47 Roxa ADM — servidor OS DONOS",
+          "pov": false
+        },
+        {
+          "src": "/img/m4a1-leao-dourado.png",
+          "titulo": "M4A1 Leão Dourado",
+          "pov": false
+        },
+        {
+          "src": "/img/m4a1-halloween.png",
+          "titulo": "M4A1 Halloween — servidor OS DONOS",
+          "pov": false
+        },
+        {
+          "src": "/img/ak47-manga.png",
+          "titulo": "AK-47 Mangá",
+          "pov": false
+        },
+        {
+          "src": "/img/deagle-natal.png",
+          "titulo": "Desert Eagle de Natal",
+          "pov": true
+        },
+        {
+          "src": "/img/faca-roxa.png",
+          "titulo": "Faca Roxa — servidor OS DONOS",
+          "pov": true
+        },
+        {
+          "src": "/img/granada-roxa.png",
+          "titulo": "Granada Roxa — servidor OS DONOS",
+          "pov": true
+        }
+      ]
+    }
+  ]
+}

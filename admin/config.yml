@@ -1,0 +1,105 @@
+# Painel da FRTN Labs (Sveltia CMS)
+backend:
+  name: github
+  repo: skolitoor/frtnlabs
+  branch: main
+  commit_messages:
+    update: "Painel: atualizou {{collection}}"
+
+locale: pt
+site_url: https://frtnlabs.pages.dev
+display_url: https://frtnlabs.pages.dev
+logo_url: /favicon.svg
+
+# onde as fotos enviadas pelo painel ficam guardadas
+media_folder: img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: site
+    label: Conteúdo do site
+    files:
+      # ---------------- PLUGINS ----------------
+      - name: plugins
+        label: Plugins
+        file: data/mods.json
+        format: json
+        fields:
+          - name: plugins
+            label: Plugins
+            label_singular: Plugin
+            widget: list
+            summary: "{{fields.nome}} — {{fields.versao}}"
+            fields:
+              - { name: nome, label: Nome do plugin, widget: string }
+              - { name: gratis, label: "É grátis? (ligado = botão de baixar / desligado = botão de comprar)", widget: boolean, default: false }
+              - { name: preco, label: "Preço (ex.: R$ 20,00) — vazio mostra 'A combinar'", widget: string, required: false }
+              - { name: download, label: "Link de download (Google Drive, MediaFire...) — só para grátis", widget: string, required: false }
+              - { name: versao, label: "Versão (ex.: 1.0)", widget: string, required: false }
+              - { name: atualizado, label: "Atualizado em (ex.: 03/12/2026)", widget: string, required: false }
+              - { name: resumo, label: Resumo curto (aparece na lista), widget: text }
+              - { name: descricao, label: "Descrição completa (cada parágrafo numa linha)", widget: text, required: false }
+              - name: recursos
+                label: Recursos
+                label_singular: Recurso
+                widget: list
+                required: false
+                field: { name: item, label: Recurso, widget: string }
+              - name: comandos
+                label: "Comandos (ex.: say /loja — abre o menu)"
+                label_singular: Comando
+                widget: list
+                required: false
+                field: { name: item, label: Comando, widget: string }
+              - { name: compat, label: "Compatibilidade (ex.: AMX Mod X 1.9+ · ReAPI)", widget: string, required: false }
+              - { name: icone, label: "Ícone (opcional — sem ícone aparecem as iniciais)", widget: image, required: false }
+              - name: imagens
+                label: Prints / fotos
+                label_singular: Foto
+                widget: list
+                required: false
+                fields:
+                  - { name: src, label: Imagem, widget: image }
+                  - { name: titulo, label: Legenda, widget: string }
+                  - { name: pov, label: "Visão em 1ª pessoa (braços saindo de baixo da imagem)", widget: boolean, default: false }
+              - { name: exemplo, label: "Mostrar selo 'Exemplo'", widget: boolean, default: false }
+          - name: armas
+            label: Armas & Skins
+            label_singular: Item
+            widget: list
+            summary: "{{fields.nome}}"
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: servico, label: "É o serviço de texturização em destaque?", widget: boolean, default: false }
+              - { name: gratis, label: "É grátis?", widget: boolean, default: false }
+              - { name: preco, label: "Preço (vazio = 'A combinar')", widget: string, required: false }
+              - { name: download, label: "Link de download (só para grátis)", widget: string, required: false }
+              - { name: resumo, label: Resumo curto, widget: text }
+              - { name: descricao, label: "Descrição completa (cada parágrafo numa linha)", widget: text, required: false }
+              - name: recursos
+                label: O que está incluso
+                label_singular: Item
+                widget: list
+                required: false
+                field: { name: item, label: Item, widget: string }
+              - { name: compat, label: Compatibilidade, widget: string, required: false }
+              - name: imagens
+                label: Fotos (aparecem na galeria "Trabalhos já feitos")
+                label_singular: Foto
+                widget: list
+                required: false
+                fields:
+                  - { name: src, label: Imagem, widget: image }
+                  - { name: titulo, label: Legenda, widget: string }
+                  - { name: pov, label: "Visão em 1ª pessoa (braços saindo de baixo da imagem)", widget: boolean, default: false }
+
+      # ---------------- CONTATOS ----------------
+      - name: contato
+        label: Contatos
+        file: data/contato.json
+        format: json
+        fields:
+          - { name: whatsapp, label: "WhatsApp (só números, com 55 + DDD)", widget: string }
+          - { name: whatsappTexto, label: "WhatsApp como aparece no site", widget: string }
+          - { name: discord, label: Usuário do Discord, widget: string }
+          - { name: steam, label: Link do perfil Steam, widget: string }
