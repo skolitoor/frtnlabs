@@ -63,6 +63,42 @@ collections:
                   - { name: titulo, label: Legenda, widget: string }
                   - { name: pov, label: "Visão em 1ª pessoa (braços saindo de baixo da imagem)", widget: boolean, default: false }
               - { name: exemplo, label: "Mostrar selo 'Exemplo'", widget: boolean, default: false }
+              - name: traducoes
+                label: "🌎 Traduções (opcional) — campo vazio mostra o português"
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                - name: en
+                  label: Inglês
+                  widget: object
+                  collapsed: true
+                  required: false
+                  fields:
+                    - { name: nome, label: "Nome (Inglês)", widget: string, required: false }
+                    - { name: resumo, label: "Resumo (Inglês)", widget: text, required: false }
+                    - { name: descricao, label: "Descrição (Inglês)", widget: text, required: false }
+                    - name: recursos
+                      label: "Recursos (Inglês)"
+                      widget: list
+                      required: false
+                      field: { name: item, label: Item, widget: string }
+                    - { name: compat, label: "Compatibilidade (Inglês)", widget: string, required: false }
+                - name: ru
+                  label: Russo
+                  widget: object
+                  collapsed: true
+                  required: false
+                  fields:
+                    - { name: nome, label: "Nome (Russo)", widget: string, required: false }
+                    - { name: resumo, label: "Resumo (Russo)", widget: text, required: false }
+                    - { name: descricao, label: "Descrição (Russo)", widget: text, required: false }
+                    - name: recursos
+                      label: "Recursos (Russo)"
+                      widget: list
+                      required: false
+                      field: { name: item, label: Item, widget: string }
+                    - { name: compat, label: "Compatibilidade (Russo)", widget: string, required: false }
           - name: armas
             label: Armas & Skins
             label_singular: Item
@@ -92,6 +128,43 @@ collections:
                   - { name: src, label: Imagem, widget: image }
                   - { name: titulo, label: Legenda, widget: string }
                   - { name: pov, label: "Visão em 1ª pessoa (braços saindo de baixo da imagem)", widget: boolean, default: false }
+
+              - name: traducoes
+                label: "🌎 Traduções (opcional) — campo vazio mostra o português"
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                - name: en
+                  label: Inglês
+                  widget: object
+                  collapsed: true
+                  required: false
+                  fields:
+                    - { name: nome, label: "Nome (Inglês)", widget: string, required: false }
+                    - { name: resumo, label: "Resumo (Inglês)", widget: text, required: false }
+                    - { name: descricao, label: "Descrição (Inglês)", widget: text, required: false }
+                    - name: recursos
+                      label: "Recursos (Inglês)"
+                      widget: list
+                      required: false
+                      field: { name: item, label: Item, widget: string }
+                    - { name: compat, label: "Compatibilidade (Inglês)", widget: string, required: false }
+                - name: ru
+                  label: Russo
+                  widget: object
+                  collapsed: true
+                  required: false
+                  fields:
+                    - { name: nome, label: "Nome (Russo)", widget: string, required: false }
+                    - { name: resumo, label: "Resumo (Russo)", widget: text, required: false }
+                    - { name: descricao, label: "Descrição (Russo)", widget: text, required: false }
+                    - name: recursos
+                      label: "Recursos (Russo)"
+                      widget: list
+                      required: false
+                      field: { name: item, label: Item, widget: string }
+                    - { name: compat, label: "Compatibilidade (Russo)", widget: string, required: false }
 
       # ---------------- CONTATOS ----------------
       - name: contato

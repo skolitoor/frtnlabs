@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="TwN8607R9qhyMqaoRDQQ0BQmfWHzJLX1UY07-oRb1IA" />
+<meta name="google-site-verification" content="7Z6FnNOq2TGvqQhz65BLJM8Q3fZBlpUKvKJ9nIpX-Go" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FRTN Labs — Plugins, Armas e Skins para CS 1.6 | FortuNe</title>
 <meta name="description" content="FRTN Labs: plugins AMX Mod X, skins de arma personalizadas e texturas para Counter-Strike 1.6. Mods grátis e sob encomenda para jogadores e servidores, por FortuNe.">
@@ -72,6 +72,10 @@ header .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .nav a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
 .nav a:hover{color:var(--ink);background:var(--card)}
+.idiomas{display:flex;gap:2px;border:1px solid var(--line);border-radius:10px;padding:3px}
+.idiomas button{min-height:38px;min-width:42px;border:0;border-radius:7px;background:none;color:var(--mute);font:600 14px "Chakra Petch",sans-serif;cursor:pointer}
+.idiomas button:hover{color:var(--ink)}
+.idiomas button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--glow)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;background:none;color:var(--ink);white-space:nowrap}
 .btn.pri{background:linear-gradient(135deg,var(--roxo2),var(--rosa));box-shadow:0 6px 24px rgba(255,110,199,.25)}
@@ -215,7 +219,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 .toast.on{opacity:1;transform:translateX(-50%)}
 
 @media (max-width:900px){.servico,.mdet{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.shot,.shot.small{grid-column:span 3}.cats,.servs{grid-template-columns:minmax(0,1fr)}.codigo{width:min(44%,360px);font-size:12px}}
-@media (max-width:600px){.nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}.nav a{flex:none}.chamber{border-radius:28px;height:340px}.codigo{left:12px;right:12px;top:14px;width:auto;transform:none}.codigo pre{font-size:11px;padding:8px 12px}.chamber .arma{top:auto;bottom:6%;left:50%;width:86%;transform:translateX(-50%);animation:none}.gal{grid-template-columns:minmax(0,1fr)}.shot,.shot.small{grid-column:auto;height:220px}.passos,.cts{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1}.plug{grid-template-columns:56px minmax(0,1fr);gap:14px}.pico{width:56px;height:56px;font-size:18px}.pico{align-self:start}.plug .lado{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
+@media (max-width:600px){.idiomas{order:2;margin-left:auto}.nav{order:3;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}.nav a{flex:none}.chamber{border-radius:28px;height:340px}.codigo{left:12px;right:12px;top:14px;width:auto;transform:none}.codigo pre{font-size:11px;padding:8px 12px}.chamber .arma{top:auto;bottom:6%;left:50%;width:86%;transform:translateX(-50%);animation:none}.gal{grid-template-columns:minmax(0,1fr)}.shot,.shot.small{grid-column:auto;height:220px}.passos,.cts{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1}.plug{grid-template-columns:56px minmax(0,1fr);gap:14px}.pico{width:56px;height:56px;font-size:18px}.pico{align-self:start}.plug .lado{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
 </style>
 </head>
 <body>
@@ -226,8 +230,9 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
       <span>FRTN <b>Labs</b></span>
     </a>
     <nav class="nav" aria-label="Seções">
-      <a href="#plugins">Plugins</a><a href="#armas">Armas &amp; Skins</a><a href="#servicos">Sob encomenda</a><a href="#contato">Contato</a>
+      <a href="#plugins"><span data-i="navPlugins">Plugins</span></a><a href="#armas"><span data-i="navArmas">Armas &amp; Skins</span></a><a href="#servicos"><span data-i="navEnc">Sob encomenda</span></a><a href="#contato"><span data-i="navCont">Contato</span></a>
     </nav>
+    <div class="idiomas" id="idiomas" role="group" aria-label="Idioma / Language / Язык"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div>
   </div>
 </header>
 
@@ -236,13 +241,13 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <p class="kicker">Laboratório de mods para Counter-Strike 1.6 · por FortuNe</p>
-        <h1>Plugins, armas e texturas <span>feitos sob medida</span></h1>
-        <p class="lead">Tudo que o seu servidor precisa para ser único: plugins AMX Mod X, skins de arma exclusivas e texturas. Grátis para baixar ou sob encomenda.</p>
+        <p class="kicker"><span data-i="heroKicker">Laboratório de mods para Counter-Strike 1.6 · por FortuNe</span></p>
+        <h1 data-ih="heroH1">Plugins, armas e texturas <span>feitos sob medida</span></h1>
+        <p class="lead"><span data-i="heroLead">Tudo que o seu servidor precisa para ser único: plugins AMX Mod X, skins de arma exclusivas e texturas. Grátis para baixar ou sob encomenda.</span></p>
       </div>
       <div class="ctas">
-        <a class="btn pri" href="#plugins">Ver plugins</a>
-        <a class="btn sec" href="#armas">Ver armas</a>
+        <a class="btn pri" href="#plugins"><span data-i="verPlugins">Ver plugins</span></a>
+        <a class="btn sec" href="#armas"><span data-i="verArmas">Ver armas</span></a>
       </div>
     </div>
     <div class="chamber" aria-label="Painel de código de um plugin ao lado de uma AK-47 personalizada">
@@ -264,15 +269,15 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
     <div class="cats">
       <a class="cat" href="#plugins">
         <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f1ecfa" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
-        <h3>Plugins</h3><p>Plugins AMX Mod X para servidores: loja, VIP, anúncios, sistemas e utilidades.</p><span class="n" id="n-plug"></span>
+        <h3><span data-i="catPlugT">Plugins</span></h3><p><span data-i="catPlugP">Plugins AMX Mod X para servidores: loja, VIP, anúncios, sistemas e utilidades.</span></p><span class="n" id="n-plug"></span>
       </a>
       <a class="cat" href="#armas">
         <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f1ecfa" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
-        <h3>Armas &amp; Skins</h3><p>Texturas de arma, faca, granadas, luvas e braços com a sua identidade.</p><span class="n" id="n-arma"></span>
+        <h3><span data-i="catArmaT">Armas &amp; Skins</span></h3><p><span data-i="catArmaP">Texturas de arma, faca, granadas, luvas e braços com a sua identidade.</span></p><span class="n" id="n-arma"></span>
       </a>
       <a class="cat" href="#servicos">
         <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f1ecfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></svg></span>
-        <h3>Sob encomenda</h3><p>Não achou o que precisa? Eu desenvolvo o plugin ou a skin do zero pra você.</p><span class="n">Orçamento pelo WhatsApp →</span>
+        <h3><span data-i="catEncT">Sob encomenda</span></h3><p><span data-i="catEncP">Não achou o que precisa? Eu desenvolvo o plugin ou a skin do zero pra você.</span></p><span class="n"><span data-i="catEncN">Orçamento pelo WhatsApp →</span></span>
       </a>
     </div>
   </div>
@@ -281,12 +286,12 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 <section class="band alt" id="plugins">
   <div class="wrap">
     <div class="head">
-      <div><p class="kicker">Downloads e loja</p><h2>Plugins</h2><p class="lead">Plugins para servidores de CS 1.6 com AMX Mod X. Clique em um para ver recursos, comandos e compatibilidade.</p></div>
+      <div><p class="kicker"><span data-i="plugKicker">Downloads e loja</span></p><h2><span data-i="plugH2">Plugins</span></h2><p class="lead"><span data-i="plugLead">Plugins para servidores de CS 1.6 com AMX Mod X. Clique em um para ver recursos, comandos e compatibilidade.</span></p></div>
     </div>
     <div class="tools">
       <label class="busca"><span class="sr" style="position:absolute;left:-9999px">Buscar plugin</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a79cbd" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="busca" type="search" placeholder="Buscar plugin pelo nome…" autocomplete="off">
+        <input id="busca" type="search" data-ip="busca" placeholder="Buscar plugin pelo nome…" autocomplete="off">
       </label>
       <div class="chips" id="chips" role="group" aria-label="Filtrar plugins"></div>
     </div>
@@ -297,36 +302,36 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 
 <section class="band" id="armas">
   <div class="wrap">
-    <div class="head"><div><p class="kicker">Armas &amp; Skins</p><h2>Skins de arma exclusivas</h2></div></div>
+    <div class="head"><div><p class="kicker"><span data-i="armKicker">Armas &amp; Skins</span></p><h2><span data-i="armH2">Skins de arma exclusivas</span></h2></div></div>
     <div class="servico" id="sv"></div>
-    <div class="head"><div><h3 style="font-size:24px">Trabalhos já feitos</h3></div><p class="lead">Clique em uma arma para ver maior.</p></div>
+    <div class="head"><div><h3 style="font-size:24px"><span data-i="trabH3">Trabalhos já feitos</span></h3></div><p class="lead"><span data-i="trabLead">Clique em uma arma para ver maior.</span></p></div>
     <div class="gal" id="gal"></div>
   </div>
 </section>
 
 <section class="band alt" id="servicos">
   <div class="wrap">
-    <p class="kicker">Sob encomenda</p>
-    <h2>Precisa de algo só seu?</h2>
+    <p class="kicker"><span data-i="encKicker">Sob encomenda</span></p>
+    <h2><span data-i="encH2">Precisa de algo só seu?</span></h2>
     <div class="servs">
-      <div class="serv"><h3>Plugins personalizados</h3><p>Sistemas novos ou ajustes em plugins que você já usa: loja, VIP, ranking, eventos, menus e o que o seu servidor precisar.</p><div class="bts"><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero um plugin sob encomenda." href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="Olá! Vim pelo site da FRTN Labs e quero um plugin sob encomenda." href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
-      <div class="serv"><h3>Skins de arma</h3><p>Arma, faca, granadas, luvas e braços com o seu nick, a sua logo ou a identidade completa do seu servidor.</p><div class="bts"><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero uma arma personalizada." href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="Olá! Vim pelo site da FRTN Labs e quero uma arma personalizada." href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
-      <div class="serv"><h3>Texturas e modelos</h3><p>Texturização de modelos, itens e outros elementos do jogo, no tema que você escolher.</p><div class="bts"><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero uma textura/modelo sob encomenda." href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="Olá! Vim pelo site da FRTN Labs e quero uma textura/modelo sob encomenda." href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
+      <div class="serv"><h3><span data-i="s1T">Plugins personalizados</span></h3><p><span data-i="s1P">Sistemas novos ou ajustes em plugins que você já usa: loja, VIP, ranking, eventos, menus e o que o seu servidor precisar.</span></p><div class="bts"><a class="btn sec sm" data-wpp="msgPlug" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="msgPlug" href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
+      <div class="serv"><h3><span data-i="s2T">Skins de arma</span></h3><p><span data-i="s2P">Arma, faca, granadas, luvas e braços com o seu nick, a sua logo ou a identidade completa do seu servidor.</span></p><div class="bts"><a class="btn sec sm" data-wpp="msgArma" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="msgArma" href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
+      <div class="serv"><h3><span data-i="s3T">Texturas e modelos</span></h3><p><span data-i="s3P">Texturização de modelos, itens e outros elementos do jogo, no tema que você escolher.</span></p><div class="bts"><a class="btn sec sm" data-wpp="msgTex" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="msgTex" href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
     </div>
     <div class="passos">
-      <div class="passo"><b>Passo 1</b><h4>Me chama</h4><p>WhatsApp ou Discord, dizendo o que você precisa.</p></div>
-      <div class="passo"><b>Passo 2</b><h4>Manda a ideia</h4><p>Referências, logo, cores ou como o plugin deve funcionar.</p></div>
-      <div class="passo"><b>Passo 3</b><h4>Aprova a prévia</h4><p>Prints e testes no jogo, com ajustes até ficar do seu jeito.</p></div>
-      <div class="passo"><b>Passo 4</b><h4>Recebe e usa</h4><p>Arquivos prontos para instalar no CS ou no servidor.</p></div>
+      <div class="passo"><b><span data-i="p1b">Passo 1</span></b><h4><span data-i="p1h">Me chama</span></h4><p><span data-i="p1p">WhatsApp ou Discord, dizendo o que você precisa.</span></p></div>
+      <div class="passo"><b><span data-i="p2b">Passo 2</span></b><h4><span data-i="p2h">Manda a ideia</span></h4><p><span data-i="p2p">Referências, logo, cores ou como o plugin deve funcionar.</span></p></div>
+      <div class="passo"><b><span data-i="p3b">Passo 3</span></b><h4><span data-i="p3h">Aprova a prévia</span></h4><p><span data-i="p3p">Prints e testes no jogo, com ajustes até ficar do seu jeito.</span></p></div>
+      <div class="passo"><b><span data-i="p4b">Passo 4</span></b><h4><span data-i="p4h">Recebe e usa</span></h4><p><span data-i="p4p">Arquivos prontos para instalar no CS ou no servidor.</span></p></div>
     </div>
   </div>
 </section>
 
 <section class="band contato" id="contato">
   <div class="wrap">
-    <p class="kicker">Contato</p>
-    <h2>Bora conversar?</h2>
-    <p class="lead" style="margin-top:12px">Orçamentos, dúvidas, suporte de plugins ou parcerias com servidores.</p>
+    <p class="kicker"><span data-i="ctKicker">Contato</span></p>
+    <h2><span data-i="ctH2">Bora conversar?</span></h2>
+    <p class="lead" style="margin-top:12px"><span data-i="ctLead">Orçamentos, dúvidas, suporte de plugins ou parcerias com servidores.</span></p>
     <div class="cts">
       <a class="ct" id="ct-wpp" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1c3a2a"/><path d="M20 9a11 11 0 0 0-9.4 16.7L9 31l5.5-1.5A11 11 0 1 0 20 9Z" fill="none" stroke="#5ee38f" stroke-width="2"/><path d="M16 15.5c.6 3.8 3.6 7.6 8 8.8l1.6-1.8-2.6-1.4-1.2 1.2c-1.4-.7-2.6-1.9-3.3-3.3l1.2-1.2-1.4-2.6Z" fill="#5ee38f"/></svg>
@@ -334,7 +339,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
       </a>
       <button class="ct" id="ct-dc" type="button">
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#262a5c"/><path d="M13 14c4-2 10-2 14 0 2 3 3 7 3 11-2 2-4 3-6 3l-1-2c-2 .5-4 .5-6 0l-1 2c-2 0-4-1-6-3 0-4 1-8 3-11Z" fill="#8c95ff"/><circle cx="16.5" cy="21.5" r="1.8" fill="#262a5c"/><circle cx="23.5" cy="21.5" r="1.8" fill="#262a5c"/></svg>
-        <span><small>Discord · clique para copiar</small><strong id="ct-dc-t"></strong></span>
+        <span><small><span data-i="dcSmall">Discord · clique para copiar</span></small><strong id="ct-dc-t"></strong></span>
       </button>
       <a class="ct" id="ct-tg" href="#" target="_blank" rel="noopener" hidden>
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#123247"/><path d="M9.5 19.4 28.6 12c.9-.3 1.7.2 1.4 1.6l-3.3 15.4c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2l-11.4 7.2-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6Z" fill="#2aabee"/></svg>
@@ -342,14 +347,14 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
       </a>
       <a class="ct" id="ct-steam" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1b2838"/><circle cx="24" cy="16" r="5" fill="none" stroke="#66c0f4" stroke-width="2.2"/><circle cx="24" cy="16" r="2" fill="#66c0f4"/><circle cx="15" cy="26" r="3.6" fill="none" stroke="#66c0f4" stroke-width="2.2"/><path d="M8 23l7 3 6-6" fill="none" stroke="#66c0f4" stroke-width="2.2"/></svg>
-        <span><small>Steam</small><strong>Perfil FortuNe</strong></span>
+        <span><small>Steam</small><strong><span data-i="steamStrong">Perfil FortuNe</span></strong></span>
       </a>
     </div>
   </div>
 </section>
 </main>
 
-<footer>© <span id="ano"></span> FRTN Labs · Plugins, armas e texturas para Counter-Strike 1.6 por FortuNe</footer>
+<footer>© <span id="ano"></span> <span data-i="footer">FRTN Labs · Plugins, armas e texturas para Counter-Strike 1.6 por FortuNe</span></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-nome">
   <div class="mbox">
@@ -357,9 +362,9 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
     <div id="m-galeria">
       <div class="mfig" id="m-fig"><img id="m-img" alt=""></div>
       <div class="mnav">
-        <button class="btn sec" id="m-prev" type="button">← Anterior</button>
+        <button class="btn sec" id="m-prev" type="button"><span data-i="mPrev">← Anterior</span></button>
         <div style="text-align:center"><div class="t" id="m-tit"></div><div class="c" id="m-cnt"></div></div>
-        <button class="btn sec" id="m-next" type="button">Próxima →</button>
+        <button class="btn sec" id="m-next" type="button"><span data-i="mNext">Próxima →</span></button>
       </div>
       <div class="thumbs" id="m-thumbs"></div>
     </div>
@@ -369,24 +374,55 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
         <div id="m-desc"></div>
         <div id="m-cmd"></div>
       </div>
-      <div class="box"><div class="preco"><span>Preço</span><strong id="m-preco"></strong></div><div id="m-acao"></div><div id="m-rec"></div><p class="compat" id="m-compat"></p></div>
+      <div class="box"><div class="preco"><span><span data-i="preco">Preço</span></span><strong id="m-preco"></strong></div><div id="m-acao"></div><div id="m-rec"></div><p class="compat" id="m-compat"></p></div>
     </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="i18n.js"></script>
 <script>
 (async () => {
 /* os dados vêm de data/mods.json e data/contato.json (editados pelo painel /admin) */
 const pegar = u => fetch(u, { cache: "no-cache" }).then(r => r.json()).catch(() => ({}));
 const [C, D] = await Promise.all([pegar("data/contato.json"), pegar("data/mods.json")]);
-const slug = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const paras = t => Array.isArray(t) ? t : String(t || "").split(/\n\s*\n|\n/).map(x => x.trim()).filter(Boolean);
 const lista = a => (a || []).map(x => typeof x === "string" ? x : (x && (x.item || x.texto || Object.values(x)[0])) || "").filter(Boolean);
-const MODS = [
+const BASE = [
   ...(D.plugins || []).map(m => ({ ...m, categoria: "plugin" })),
   ...(D.armas || []).map(m => ({ ...m, categoria: "arma" }))
-].map((m, i) => ({ ...m, id: slug(m.nome) + "-" + i, descricao: paras(m.descricao), recursos: lista(m.recursos), comandos: lista(m.comandos), imagens: (m.imagens || []).filter(im => im && im.src) }));
+].map((m, i) => ({ ...m, id: slug(m.nome) + "-" + i, imagens: (m.imagens || []).filter(im => im && im.src) }));
+
+/* ---------- idioma ---------- */
+const DIC = window.I18N || { pt: {} };
+const LANGS = ["pt", "en", "ru"];
+let lang = (() => {
+  try { const s = localStorage.getItem("frtn-lang"); if (LANGS.includes(s)) return s; } catch {}
+  for (const l of (navigator.languages || [navigator.language || "pt"])) {
+    const c = String(l).toLowerCase().slice(0, 2);
+    if (c === "pt") return "pt";
+    if (c === "ru" || c === "be" || c === "kk") return "ru";
+    if (c) return "en";
+  }
+  return "pt";
+})();
+const t = (k, n) => String((DIC[lang] && DIC[lang][k]) ?? DIC.pt[k] ?? k).replace("{n}", n);
+/* conteúdo traduzido de um item (campos vazios caem no português) */
+const loc = m => {
+  const tr = (lang !== "pt" && m.traducoes && m.traducoes[lang]) || {};
+  const pick = (a, b) => (Array.isArray(a) ? a.length : String(a || "").trim()) ? a : b;
+  return {
+    ...m,
+    nome: pick(tr.nome, m.nome),
+    resumo: pick(tr.resumo, m.resumo),
+    descricao: paras(pick(tr.descricao, m.descricao)),
+    recursos: lista(pick(lista(tr.recursos), m.recursos)),
+    compat: pick(tr.compat, m.compat),
+    comandos: lista(m.comandos)
+  };
+};
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wpp = txt => "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(txt);
@@ -394,70 +430,81 @@ const tgUser = String(C.telegram || "").trim().replace(/^https?:\/\/(www\.)?(t|t
 const tg = txt => "https://t.me/" + encodeURIComponent(tgUser) + "?text=" + encodeURIComponent(txt);
 const icoTg = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.3 20.3 4.4c.8-.3 1.6.2 1.3 1.5l-3 14.3c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.8 14.2 2.3 12.8c-1-.3-1-1 .2-1.5Z" fill="currentColor"/></svg>`;
 const icoWpp = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.3A9.5 9.5 0 1 0 12 2.5Zm4.6 13.3c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.6c-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z" fill="currentColor"/></svg>`;
-const precoDe = m => m.gratis ? "Grátis" : (m.preco || "A combinar");
-const sigla = n => n.split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const precoDe = m => m.gratis ? t("gratis") : (m.preco || t("aCombinar"));
+const sigla = n => String(n || "").split(/\s+/).filter(w => w.length > 2 || /^[A-ZА-Я]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const icone = m => m.icone ? `<img src="${esc(m.icone)}" alt="">` : esc(sigla(m.nome));
 const tagsDe = m => [
-  m.categoria === "plugin" ? `<span class="tag">Plugin</span>` : `<span class="tag">${m.servico ? "Serviço" : "Arma"}</span>`,
-  `<span class="tag ${m.gratis ? "gratis" : "pago"}">${m.gratis ? "Grátis" : "Pago"}</span>`,
+  m.categoria === "plugin" ? `<span class="tag">${t("tagPlugin")}</span>` : `<span class="tag">${m.servico ? t("tagServico") : t("tagArma")}</span>`,
+  `<span class="tag ${m.gratis ? "gratis" : "pago"}">${m.gratis ? t("gratis") : t("pago")}</span>`,
   m.versao ? `<span class="tag mono">v${esc(m.versao)}</span>` : "",
-  m.exemplo ? `<span class="tag ex">Exemplo</span>` : ""
+  m.exemplo ? `<span class="tag ex">${t("exemplo")}</span>` : ""
 ].join("");
 const acaoDe = m => m.gratis
-  ? (m.download ? `<a class="btn pri" href="${esc(m.download)}" target="_blank" rel="noopener">Baixar grátis</a>` : `<span class="btn sec" aria-disabled="true">Download em breve</span>`)
-  : `<a class="btn pri" href="${esc(wpp("Olá! Vim pelo site da FRTN Labs e tenho interesse em: " + m.nome))}" target="_blank" rel="noopener">${icoWpp}${m.servico ? "Orçamento pelo WhatsApp" : "Comprar pelo WhatsApp"}</a>`
-    + (tgUser ? `<a class="btn tg" href="${esc(tg("Olá! Vim pelo site da FRTN Labs e tenho interesse em: " + m.nome))}" target="_blank" rel="noopener">${icoTg}${m.servico ? "Orçamento pelo Telegram" : "Comprar pelo Telegram"}</a>` : "");
-const plugins = MODS.filter(m => m.categoria === "plugin");
-const armas = MODS.filter(m => m.categoria !== "plugin");
+  ? (m.download ? `<a class="btn pri" href="${esc(m.download)}" target="_blank" rel="noopener">${t("baixar")}</a>` : `<span class="btn sec" aria-disabled="true">${t("emBreve")}</span>`)
+  : `<a class="btn pri" href="${esc(wpp(t("msgInteresse") + m.nome))}" target="_blank" rel="noopener">${icoWpp}${m.servico ? t("orcW") : t("comprarW")}</a>`
+    + (tgUser ? `<a class="btn tg" href="${esc(tg(t("msgInteresse") + m.nome))}" target="_blank" rel="noopener">${icoTg}${m.servico ? t("orcT") : t("comprarT")}</a>` : "");
+const plugins = () => BASE.filter(m => m.categoria === "plugin").map(loc);
+const armas = () => BASE.filter(m => m.categoria !== "plugin").map(loc);
+const porId = id => { const m = BASE.find(x => x.id === id); return m && loc(m); };
 
 let toastT;
-function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2400); }
+function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2400); }
 
-/* contadores das categorias */
-$("n-plug").textContent = plugins.length + (plugins.length === 1 ? " plugin →" : " plugins →");
-const nFotos = armas.reduce((s, m) => s + (m.imagens?.length || 0), 0);
-$("n-arma").textContent = nFotos + " trabalhos no portfólio →";
+/* textos fixos */
+function textosFixos(){
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
+  document.querySelectorAll("[data-ih]").forEach(el => el.innerHTML = t(el.dataset.ih));
+  document.querySelectorAll("[data-ip]").forEach(el => el.placeholder = t(el.dataset.ip));
+  document.querySelectorAll("#idiomas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const P = plugins(), A = armas();
+  $("n-plug").textContent = t(P.length === 1 ? "nPlug1" : "nPlugN", P.length);
+  $("n-arma").textContent = t("nArma", A.reduce((s, m) => s + (m.imagens?.length || 0), 0));
+  document.querySelectorAll("[data-wpp]").forEach(a => a.href = wpp(t(a.dataset.wpp)));
+  $("ct-wpp").href = wpp(t("msgGeral"));
+  if (tgUser) document.querySelectorAll("[data-tg]").forEach(a => { a.href = tg(t(a.dataset.tg)); a.hidden = false; });
+}
 
 /* plugins: busca + filtro */
-let filtro = "Todos", termo = "";
-const filtros = ["Todos", "Grátis", "Pagos"];
+let filtro = "todos", termo = "";
 function renderPlugins(){
-  $("chips").innerHTML = filtros.map(f => `<button type="button" data-f="${f}" aria-pressed="${f === filtro}">${f}</button>`).join("");
-  const t = termo.trim().toLowerCase();
-  const lista = plugins.filter(m => (filtro === "Todos" || (filtro === "Grátis") === !!m.gratis) && (!t || (m.nome + " " + m.resumo).toLowerCase().includes(t)));
-  $("lista").innerHTML = lista.length ? lista.map(m => `
+  $("chips").innerHTML = [["todos", "todos"], ["gratis", "fGratis"], ["pagos", "fPagos"]].map(([f, k]) => `<button type="button" data-f="${f}" aria-pressed="${f === filtro}">${t(k)}</button>`).join("");
+  const q = termo.trim().toLowerCase(), P = plugins();
+  const vis = P.filter(m => (filtro === "todos" || (filtro === "gratis") === !!m.gratis) && (!q || (m.nome + " " + m.resumo).toLowerCase().includes(q)));
+  $("lista").innerHTML = vis.length ? vis.map(m => `
     <article class="plug">
       <div class="pico">${icone(m)}</div>
       <div>
         <h3>${esc(m.nome)}</h3>
         <div class="tags">${tagsDe(m)}</div>
         <p>${esc(m.resumo)}</p>
-        <div class="meta">${esc(m.compat || "")}${m.atualizado ? " · Atualizado em " + esc(m.atualizado) : ""}</div>
+        <div class="meta">${esc(m.compat || "")}${m.atualizado ? " · " + t("atualizado") + " " + esc(m.atualizado) : ""}</div>
       </div>
-      <div class="lado"><strong>${esc(precoDe(m))}</strong><button class="btn sec sm" type="button" data-id="${esc(m.id)}">Ver detalhes</button></div>
-    </article>`).join("") : `<div class="vazio">Nenhum plugin encontrado${t ? " para “" + esc(termo) + "”" : ""}.</div>`;
-  $("nota-ex").textContent = plugins.some(m => m.exemplo) ? "Os plugins com o selo Exemplo são só para mostrar o layout — troque pelos seus no arquivo mods.js." : "";
+      <div class="lado"><strong>${esc(precoDe(m))}</strong><button class="btn sec sm" type="button" data-id="${esc(m.id)}">${t("verDetalhes")}</button></div>
+    </article>`).join("") : `<div class="vazio">${t("nenhum")}${q ? " " + t("para") + " “" + esc(termo) + "”" : ""}.</div>`;
+  $("nota-ex").textContent = P.some(m => m.exemplo) ? t("notaEx") : "";
 }
 $("chips").onclick = e => { const b = e.target.closest("button"); if (b) { filtro = b.dataset.f; renderPlugins(); } };
 $("busca").oninput = e => { termo = e.target.value; renderPlugins(); };
-$("lista").onclick = e => { const b = e.target.closest("[data-id]"); if (b) abrir(MODS.find(m => m.id === b.dataset.id), 0); };
-renderPlugins();
+$("lista").onclick = e => { const b = e.target.closest("[data-id]"); if (b) abrir(porId(b.dataset.id), 0); };
 
 /* armas: serviço em destaque + galeria */
-const sv = armas.find(m => m.servico) || armas[0];
-if (sv) {
+let fotos = [];
+function renderArmas(){
+  const A = armas(), sv = A.find(m => m.servico) || A[0];
+  if (!sv) { $("sv").innerHTML = ""; $("gal").innerHTML = ""; return; }
   $("sv").innerHTML = `
-    <div class="txt"><h3>${esc(sv.nome)}</h3><div class="tags">${tagsDe(sv)}</div>${(sv.descricao || []).map(p => `<p>${esc(p)}</p>`).join("")}</div>
-    <aside class="box"><h4>O que está incluso</h4><ul>${(sv.recursos || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-      <div class="preco"><span>Preço</span><strong>${esc(precoDe(sv))}</strong></div>${acaoDe(sv)}
-      <button class="btn sec" id="sv-ver" type="button">Ver todas as fotos</button><p class="compat">${esc(sv.compat || "")}</p></aside>`;
-  $("sv-ver").onclick = () => abrir(sv, 0);
-  const fotos = armas.flatMap(m => (m.imagens || []).map((im, i) => ({ m, i, im })));
+    <div class="txt"><h3>${esc(sv.nome)}</h3><div class="tags">${tagsDe(sv)}</div>${sv.descricao.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    <aside class="box"><h4>${t("incluso")}</h4><ul>${sv.recursos.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+      <div class="preco"><span>${t("preco")}</span><strong>${esc(precoDe(sv))}</strong></div>${acaoDe(sv)}
+      <button class="btn sec" id="sv-ver" type="button">${t("verFotos")}</button><p class="compat">${esc(sv.compat || "")}</p></aside>`;
+  $("sv-ver").onclick = () => abrir(porId(sv.id), 0);
+  fotos = A.flatMap(m => (m.imagens || []).map((im, i) => ({ id: m.id, i, im })));
   $("gal").innerHTML = fotos.map((f, k) =>
-    `<button class="shot ${f.im.pov ? "pov" : ""} ${k > 1 && k < 5 ? "small" : ""}" data-k="${k}" type="button" aria-label="Ver ${esc(f.im.titulo)}">
+    `<button class="shot ${f.im.pov ? "pov" : ""} ${k > 1 && k < 5 ? "small" : ""}" data-k="${k}" type="button" aria-label="${esc(f.im.titulo)}">
       <img src="${esc(f.im.src)}" alt="${esc(f.im.titulo)}"><span class="cap">${esc(f.im.titulo)}</span></button>`).join("");
-  $("gal").onclick = e => { const b = e.target.closest(".shot"); if (b) { const f = fotos[+b.dataset.k]; abrir(f.m, f.i); } };
 }
+$("gal").onclick = e => { const b = e.target.closest(".shot"); if (b) { const f = fotos[+b.dataset.k]; abrir(porId(f.id), f.i); } };
 
 /* modal */
 let atual = null, idx = 0, ultimoFoco = null;
@@ -466,7 +513,7 @@ function mostrar(i){
   idx = (i + ims.length) % ims.length; const im = ims[idx];
   $("m-img").src = im.src; $("m-img").alt = im.titulo;
   $("m-fig").className = "mfig" + (im.pov ? " pov" : "");
-  $("m-tit").textContent = im.titulo; $("m-cnt").textContent = (idx + 1) + " de " + ims.length;
+  $("m-tit").textContent = im.titulo; $("m-cnt").textContent = (idx + 1) + " " + t("de") + " " + ims.length;
   [...$("m-thumbs").children].forEach((b, j) => b.setAttribute("aria-current", j === idx));
   $("m-thumbs").children[idx]?.scrollIntoView({block: "nearest", inline: "nearest"});
 }
@@ -477,11 +524,11 @@ function abrir(m, i){
   $("m-ico").style.display = temFotos ? "none" : "";
   $("m-ico").innerHTML = icone(m);
   $("m-nome").textContent = m.nome; $("m-tags").innerHTML = tagsDe(m);
-  $("m-desc").innerHTML = [m.resumo && m.categoria === "plugin" ? m.resumo : "", ...(m.descricao || [])].filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
-  $("m-cmd").innerHTML = m.comandos?.length ? `<h4>Comandos</h4><pre class="cmds mono">${m.comandos.map(esc).join("\n")}</pre>` : "";
-  $("m-rec").innerHTML = m.recursos?.length ? `<h4 style="margin-top:18px">Recursos</h4><ul>${m.recursos.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : "";
+  $("m-desc").innerHTML = [m.resumo && m.categoria === "plugin" ? m.resumo : "", ...m.descricao].filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+  $("m-cmd").innerHTML = m.comandos.length ? `<h4>${t("comandos")}</h4><pre class="cmds mono">${m.comandos.map(esc).join("\n")}</pre>` : "";
+  $("m-rec").innerHTML = m.recursos.length ? `<h4 style="margin-top:18px">${t("recursos")}</h4><ul>${m.recursos.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : "";
   $("m-preco").textContent = precoDe(m); $("m-acao").innerHTML = acaoDe(m);
-  $("m-compat").textContent = [m.compat, m.atualizado && "Atualizado em " + m.atualizado].filter(Boolean).join(" · ");
+  $("m-compat").textContent = [m.compat, m.atualizado && t("atualizado") + " " + m.atualizado].filter(Boolean).join(" · ");
   $("m-thumbs").innerHTML = (m.imagens || []).map((im, j) => `<button type="button" data-j="${j}" aria-label="${esc(im.titulo)}"><img src="${esc(im.src)}" alt=""></button>`).join("");
   $("modal").classList.add("on"); document.body.style.overflow = "hidden";
   mostrar(i || 0); $("m-x").focus();
@@ -498,20 +545,24 @@ document.addEventListener("keydown", e => {
 });
 
 /* contatos */
-document.querySelectorAll("[data-wpp]").forEach(a => a.href = wpp(a.dataset.wpp));
-$("ct-wpp").href = wpp("Olá! Vim pelo site da FRTN Labs.");
 $("ct-wpp-t").textContent = C.whatsappTexto || C.whatsapp;
 $("ct-dc-t").textContent = C.discord;
 $("ct-steam").href = C.steam;
-if (tgUser) {
-  $("ct-tg").href = "https://t.me/" + encodeURIComponent(tgUser); $("ct-tg-t").textContent = "@" + tgUser; $("ct-tg").hidden = false;
-  document.querySelectorAll("[data-tg]").forEach(a => { a.href = tg(a.dataset.tg); a.hidden = false; });
-}
+if (tgUser) { $("ct-tg").href = "https://t.me/" + encodeURIComponent(tgUser); $("ct-tg-t").textContent = "@" + tgUser; $("ct-tg").hidden = false; }
 $("ct-dc").onclick = async () => {
-  try { await navigator.clipboard.writeText(C.discord); toast("Discord copiado: " + C.discord); }
-  catch { toast("Me adiciona no Discord: " + C.discord); }
+  try { await navigator.clipboard.writeText(C.discord); toast(t("dcCopiado") + C.discord); }
+  catch { toast(t("dcAdd") + C.discord); }
 };
 $("ano").textContent = new Date().getFullYear();
+
+/* troca de idioma */
+function aplicarIdioma(){ textosFixos(); renderPlugins(); renderArmas(); if ($("modal").classList.contains("on") && atual) abrir(porId(atual.id), idx); }
+$("idiomas").onclick = e => {
+  const b = e.target.closest("[data-lang]"); if (!b || b.dataset.lang === lang) return;
+  lang = b.dataset.lang; try { localStorage.setItem("frtn-lang", lang); } catch {}
+  aplicarIdioma();
+};
+textosFixos(); renderPlugins(); renderArmas();
 
 /* ---------- animações ao rolar ---------- */
 const anim = document.documentElement.classList.contains("anim");
@@ -522,9 +573,9 @@ const obs = anim && "IntersectionObserver" in window ? new IntersectionObserver(
   }
 }, { threshold: .12, rootMargin: "0px 0px -40px 0px" }) : null;
 
-function revelar(lista, tipo, passo){
+function revelar(lst, tipo, passo){
   if (!obs) return;
-  [...lista].forEach((el, i) => {
+  [...lst].forEach((el, i) => {
     if (!el || el.classList.contains("rv")) return;
     el.classList.add("rv"); if (tipo) el.classList.add(tipo);
     el.style.setProperty("--d", Math.min(i * (passo ?? 90), 540) + "ms");
@@ -532,34 +583,31 @@ function revelar(lista, tipo, passo){
   });
 }
 const q = s => document.querySelectorAll(s);
-function revelarTudo(){
-  revelar(q(".hero-top > div:first-child > *, .hero .ctas"), "", 110);
-  revelar(q(".chamber"), "zoom");
-  revelar(q(".cats .cat"));
-  q("main section:not(.hero)").forEach(s => revelar(s.querySelectorAll(":scope > .wrap > .kicker, :scope > .wrap > h2, :scope > .wrap > .lead, .head > div > *, .head > .lead, .tools"), "", 80));
-  revelar(q(".servico .txt"), "esq"); revelar(q(".servico .box"), "dir");
-  revelar(q(".gal .shot"), "", 70);
-  revelar(q(".servs .serv")); revelar(q(".passos .passo"));
-  revelar(q(".cts .ct")); revelar(q("#nota-ex"));
-}
-revelarTudo();
+revelar(q(".hero-top > div:first-child > *, .hero .ctas"), "", 110);
+revelar(q(".chamber"), "zoom");
+revelar(q(".cats .cat"));
+q("main section:not(.hero)").forEach(s => revelar(s.querySelectorAll(":scope > .wrap > .kicker, :scope > .wrap > h2, :scope > .wrap > .lead, .head > div > *, .head > .lead, .tools"), "", 80));
+revelar(q(".servico .txt"), "esq"); revelar(q(".servico .box"), "dir");
+revelar(q(".gal .shot"), "", 70);
+revelar(q(".servs .serv")); revelar(q(".passos .passo"));
+revelar(q(".cts .ct")); revelar(q("#nota-ex"));
+revelar(q("#lista > *"), "", 60);
 
 /* a lista de plugins anima de novo ao filtrar ou buscar */
-const renderAntigo = renderPlugins;
-renderPlugins = () => { renderAntigo(); revelar(q("#lista > *"), "", 60); };
-renderPlugins();
+const renderPluginsBase = renderPlugins;
+renderPlugins = () => { renderPluginsBase(); revelar(q("#lista > *"), "", 60); };
 
 /* sombra no menu ao rolar */
 const hdr = document.querySelector("header");
 addEventListener("scroll", () => hdr.classList.toggle("rolou", scrollY > 10), { passive: true });
 
 /* troca de foto suave no modal */
-const mostrarAntigo = mostrar;
+const mostrarBase = mostrar;
 mostrar = i => {
   const img = $("m-img");
-  if (!anim || !img.getAttribute("src")) return mostrarAntigo(i);
+  if (!anim || !img.getAttribute("src") || !$("modal").classList.contains("on")) return mostrarBase(i);
   img.classList.add("troca");
-  setTimeout(() => { mostrarAntigo(i); img.classList.remove("troca"); }, 160);
+  setTimeout(() => { mostrarBase(i); img.classList.remove("troca"); }, 160);
 };
 })();
 </script>

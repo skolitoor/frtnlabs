@@ -22,7 +22,31 @@
       "compat": "AMX Mod X 1.9+ · ReAPI",
       "icone": "",
       "imagens": [],
-      "exemplo": true
+      "exemplo": true,
+      "traducoes": {
+        "en": {
+          "nome": "Item Shop",
+          "resumo": "In-game shop with a nice menu: players buy items, weapons and perks with coins earned from kills.",
+          "descricao": "Shop menu configurable via an .ini file, no code changes needed.\n\nCoins for kills, headshots and round wins, with values adjustable by cvar.",
+          "recursos": [
+            "Items configurable via .ini",
+            "Coins for kills and headshots",
+            "Colored chat messages",
+            "VIP support with discount"
+          ]
+        },
+        "ru": {
+          "nome": "Магазин предметов",
+          "resumo": "Внутриигровой магазин с удобным меню: игроки покупают предметы, оружие и бонусы за монеты, полученные за убийства.",
+          "descricao": "Меню магазина настраивается через .ini-файл, без правки кода.\n\nМонеты за убийства, хедшоты и победу в раунде; значения настраиваются через cvar.",
+          "recursos": [
+            "Предметы настраиваются через .ini",
+            "Монеты за убийства и хедшоты",
+            "Цветные сообщения в чате",
+            "Поддержка VIP со скидкой"
+          ]
+        }
+      }
     },
     {
       "nome": "Sistema de Ping",
@@ -61,7 +85,23 @@
           "pov": true
         }
       ],
-      "exemplo": true
+      "exemplo": false,
+      "traducoes": {
+        "en": {
+          "nome": "Ping System",
+          "resumo": "An AMX Mod X plugin for your CS 1.6 server, inspired by the ping in CS2.",
+          "descricao": "- How to use\n\nThe player binds a key in the console: \"bind \"KEY\" marcar\". You can't use ping, because that command already exists in the CS engine.\nThen just aim and press the chosen key.\n\n- What happens\n\nAiming at an enemy: a red alert icon (!) appears where they were.\nAiming at a spot: a yellow location icon appears at that point.\nThe icon stays on the map for about 6 seconds, shows through walls and always keeps the same size on screen.\nThe distance appears below the icon (e.g. 23m). If the ping is off-screen, an arrow on the edge of the screen points to it.\nOnly your team sees it. There's also a chat notice and a \"blip\" sound.\nEach player has one ping at a time, and a new one replaces the previous one. Pings disappear when a new round starts.",
+          "recursos": [],
+          "compat": "AMX Mod X 1.9, 1.10 or newer"
+        },
+        "ru": {
+          "nome": "Система пингов",
+          "resumo": "Плагин AMX Mod X для вашего сервера CS 1.6, вдохновлённый пингом из CS2.",
+          "descricao": "- Как использовать\n\nИгрок делает бинд в консоли: \"bind \"КЛАВИША\" marcar\". Команду ping использовать нельзя — она уже есть в движке CS.\nДальше просто наведите прицел и нажмите выбранную клавишу.\n\n- Что происходит\n\nПрицел на враге: на его месте появляется красный значок тревоги (!).\nПрицел на точке: в этом месте появляется жёлтый значок локации.\nЗначок держится на карте около 6 секунд, виден сквозь стены и всегда одного размера на экране.\nПод значком отображается расстояние (например, 23m). Если пинг за пределами экрана, у края экрана появляется стрелка, указывающая на него.\nВидит только ваша команда. Также есть сообщение в чате и звук «блип».\nУ каждого игрока один пинг за раз — новый заменяет предыдущий. Пинги исчезают в начале нового раунда.",
+          "recursos": [],
+          "compat": "AMX Mod X 1.9, 1.10 или новее"
+        }
+      }
     }
   ],
   "armas": [
@@ -116,7 +156,33 @@
           "titulo": "Granada Roxa — servidor OS DONOS",
           "pov": true
         }
-      ]
+      ],
+      "traducoes": {
+        "en": {
+          "nome": "Custom Weapon Texturing",
+          "resumo": "Your own weapon in CS 1.6: an exclusive skin with your name, your logo or your server's identity.",
+          "descricao": "Want a weapon nobody else has? I create the skin from scratch, exactly how you imagine it: with your nickname, your clan's logo, a theme (anime, Christmas, Halloween, luxury gold...) or your server's colors and name.\n\nFor servers, I can put together a complete pack with your identity on weapons, knife, grenades, gloves and arms — players recognize your server just by looking at the weapon.\n\nYou follow the process on WhatsApp or Discord, approve the previews and get the files ready to install.",
+          "recursos": [
+            "Texture made to order",
+            "Matching gloves and arms (optional)",
+            "Previews for approval before delivery",
+            ".mdl files ready for the game or server"
+          ],
+          "compat": "CS 1.6 (Steam and Non-Steam) · AMX Mod X / ReHLDS servers"
+        },
+        "ru": {
+          "nome": "Текстуры оружия на заказ",
+          "resumo": "Своё оружие в CS 1.6: эксклюзивный скин с вашим ником, логотипом или в стиле вашего сервера.",
+          "descricao": "Хотите оружие, которого нет ни у кого? Я создам скин с нуля — таким, как вы его представляете: с вашим ником, логотипом клана, темой (аниме, Новый год, Хэллоуин, роскошное золото...) или цветами и названием вашего сервера.\n\nДля серверов можно собрать полный пак в фирменном стиле: оружие, нож, гранаты, перчатки и руки — игроки узнают ваш сервер по одному взгляду на оружие.\n\nВы следите за процессом в WhatsApp или Discord, одобряете превью и получаете готовые к установке файлы.",
+          "recursos": [
+            "Текстура по индивидуальному заказу",
+            "Перчатки и руки в том же стиле (по желанию)",
+            "Превью на согласование перед сдачей",
+            "Готовые .mdl-файлы для игры или сервера"
+          ],
+          "compat": "CS 1.6 (Steam и Non-Steam) · серверы AMX Mod X / ReHLDS"
+        }
+      }
     }
   ]
 }
