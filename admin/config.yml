@@ -103,3 +103,4 @@ collections:
           - { name: whatsappTexto, label: "WhatsApp como aparece no site", widget: string }
           - { name: discord, label: Usuário do Discord, widget: string }
           - { name: steam, label: Link do perfil Steam, widget: string }
+          - { name: telegram, label: "Usuário do Telegram (ex.: @frtnlabs) — vazio esconde os botões do Telegram", widget: string, required: false }

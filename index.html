@@ -35,6 +35,7 @@
    LAYOUT: menu, câmara, 3 categorias, plugins em lista com busca, armas & skins, serviços, contato */
 :root{color-scheme:dark;--bg:#07060b;--bg2:#0f0c17;--card:#14101f;--line:#2a2140;--ink:#f1ecfa;--mute:#a79cbd;--roxo:#b388ff;--roxo2:#7c4dff;--rosa:#ff6ec7;--verde:#7dffb3;--glow:0 0 24px rgba(179,136,255,.45)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.logo,.btn,.tag,.nav a{font-family:"Chakra Petch",Inter,sans-serif}
@@ -154,6 +155,10 @@ header .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)
 .preco span{color:var(--mute);font-size:14px}
 .box .btn{width:100%}
 .box .btn+.btn{margin-top:10px}
+.btn.tg{background:#229ed9;box-shadow:0 6px 24px rgba(34,158,217,.25)}
+.btn.tg:hover{filter:brightness(1.1)}
+.btn svg{flex:none}
+.serv .bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}.serv .bts .btn{margin:0}
 .compat{font-size:14px;color:var(--mute);margin-top:14px}
 .gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .shot{grid-column:span 3;position:relative;height:250px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(70% 80% at 50% 55%,rgba(124,77,255,.28),transparent 75%),var(--card);overflow:hidden;cursor:zoom-in;padding:0;color:var(--ink);transition:border-color .2s,transform .2s}
@@ -177,7 +182,7 @@ header .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)
 
 /* contato */
 .contato{background:radial-gradient(60% 80% at 50% 100%,rgba(255,110,199,.14),transparent 70%),var(--bg2);border-top:1px solid var(--line)}
-.cts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
 .ct{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;cursor:pointer;color:var(--ink);font:inherit;text-align:left;width:100%}
 .ct:hover{border-color:var(--rosa)}
 .ct svg{flex:none;width:40px;height:40px}
@@ -304,9 +309,9 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
     <p class="kicker">Sob encomenda</p>
     <h2>Precisa de algo só seu?</h2>
     <div class="servs">
-      <div class="serv"><h3>Plugins personalizados</h3><p>Sistemas novos ou ajustes em plugins que você já usa: loja, VIP, ranking, eventos, menus e o que o seu servidor precisar.</p><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero um plugin sob encomenda." href="#" target="_blank" rel="noopener">Pedir orçamento</a></div>
-      <div class="serv"><h3>Skins de arma</h3><p>Arma, faca, granadas, luvas e braços com o seu nick, a sua logo ou a identidade completa do seu servidor.</p><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero uma arma personalizada." href="#" target="_blank" rel="noopener">Pedir orçamento</a></div>
-      <div class="serv"><h3>Texturas e modelos</h3><p>Texturização de modelos, itens e outros elementos do jogo, no tema que você escolher.</p><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero uma textura/modelo sob encomenda." href="#" target="_blank" rel="noopener">Pedir orçamento</a></div>
+      <div class="serv"><h3>Plugins personalizados</h3><p>Sistemas novos ou ajustes em plugins que você já usa: loja, VIP, ranking, eventos, menus e o que o seu servidor precisar.</p><div class="bts"><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero um plugin sob encomenda." href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="Olá! Vim pelo site da FRTN Labs e quero um plugin sob encomenda." href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
+      <div class="serv"><h3>Skins de arma</h3><p>Arma, faca, granadas, luvas e braços com o seu nick, a sua logo ou a identidade completa do seu servidor.</p><div class="bts"><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero uma arma personalizada." href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="Olá! Vim pelo site da FRTN Labs e quero uma arma personalizada." href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
+      <div class="serv"><h3>Texturas e modelos</h3><p>Texturização de modelos, itens e outros elementos do jogo, no tema que você escolher.</p><div class="bts"><a class="btn sec sm" data-wpp="Olá! Vim pelo site da FRTN Labs e quero uma textura/modelo sob encomenda." href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" data-tg="Olá! Vim pelo site da FRTN Labs e quero uma textura/modelo sob encomenda." href="#" target="_blank" rel="noopener" hidden>Telegram</a></div></div>
     </div>
     <div class="passos">
       <div class="passo"><b>Passo 1</b><h4>Me chama</h4><p>WhatsApp ou Discord, dizendo o que você precisa.</p></div>
@@ -331,6 +336,10 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#262a5c"/><path d="M13 14c4-2 10-2 14 0 2 3 3 7 3 11-2 2-4 3-6 3l-1-2c-2 .5-4 .5-6 0l-1 2c-2 0-4-1-6-3 0-4 1-8 3-11Z" fill="#8c95ff"/><circle cx="16.5" cy="21.5" r="1.8" fill="#262a5c"/><circle cx="23.5" cy="21.5" r="1.8" fill="#262a5c"/></svg>
         <span><small>Discord · clique para copiar</small><strong id="ct-dc-t"></strong></span>
       </button>
+      <a class="ct" id="ct-tg" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#123247"/><path d="M9.5 19.4 28.6 12c.9-.3 1.7.2 1.4 1.6l-3.3 15.4c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2l-11.4 7.2-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6Z" fill="#2aabee"/></svg>
+        <span><small>Telegram</small><strong id="ct-tg-t"></strong></span>
+      </a>
       <a class="ct" id="ct-steam" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1b2838"/><circle cx="24" cy="16" r="5" fill="none" stroke="#66c0f4" stroke-width="2.2"/><circle cx="24" cy="16" r="2" fill="#66c0f4"/><circle cx="15" cy="26" r="3.6" fill="none" stroke="#66c0f4" stroke-width="2.2"/><path d="M8 23l7 3 6-6" fill="none" stroke="#66c0f4" stroke-width="2.2"/></svg>
         <span><small>Steam</small><strong>Perfil FortuNe</strong></span>
@@ -381,6 +390,10 @@ const MODS = [
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wpp = txt => "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(txt);
+const tgUser = String(C.telegram || "").trim().replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i, "").replace(/^@/, "").replace(/\/.*$/, "");
+const tg = txt => "https://t.me/" + encodeURIComponent(tgUser) + "?text=" + encodeURIComponent(txt);
+const icoTg = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.3 20.3 4.4c.8-.3 1.6.2 1.3 1.5l-3 14.3c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.8 14.2 2.3 12.8c-1-.3-1-1 .2-1.5Z" fill="currentColor"/></svg>`;
+const icoWpp = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.3A9.5 9.5 0 1 0 12 2.5Zm4.6 13.3c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.6c-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z" fill="currentColor"/></svg>`;
 const precoDe = m => m.gratis ? "Grátis" : (m.preco || "A combinar");
 const sigla = n => n.split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const icone = m => m.icone ? `<img src="${esc(m.icone)}" alt="">` : esc(sigla(m.nome));
@@ -392,7 +405,8 @@ const tagsDe = m => [
 ].join("");
 const acaoDe = m => m.gratis
   ? (m.download ? `<a class="btn pri" href="${esc(m.download)}" target="_blank" rel="noopener">Baixar grátis</a>` : `<span class="btn sec" aria-disabled="true">Download em breve</span>`)
-  : `<a class="btn pri" href="${esc(wpp("Olá! Vim pelo site da FRTN Labs e tenho interesse em: " + m.nome))}" target="_blank" rel="noopener">${m.servico ? "Pedir orçamento" : "Comprar pelo WhatsApp"}</a>`;
+  : `<a class="btn pri" href="${esc(wpp("Olá! Vim pelo site da FRTN Labs e tenho interesse em: " + m.nome))}" target="_blank" rel="noopener">${icoWpp}${m.servico ? "Orçamento pelo WhatsApp" : "Comprar pelo WhatsApp"}</a>`
+    + (tgUser ? `<a class="btn tg" href="${esc(tg("Olá! Vim pelo site da FRTN Labs e tenho interesse em: " + m.nome))}" target="_blank" rel="noopener">${icoTg}${m.servico ? "Orçamento pelo Telegram" : "Comprar pelo Telegram"}</a>` : "");
 const plugins = MODS.filter(m => m.categoria === "plugin");
 const armas = MODS.filter(m => m.categoria !== "plugin");
 
@@ -489,6 +503,10 @@ $("ct-wpp").href = wpp("Olá! Vim pelo site da FRTN Labs.");
 $("ct-wpp-t").textContent = C.whatsappTexto || C.whatsapp;
 $("ct-dc-t").textContent = C.discord;
 $("ct-steam").href = C.steam;
+if (tgUser) {
+  $("ct-tg").href = "https://t.me/" + encodeURIComponent(tgUser); $("ct-tg-t").textContent = "@" + tgUser; $("ct-tg").hidden = false;
+  document.querySelectorAll("[data-tg]").forEach(a => { a.href = tg(a.dataset.tg); a.hidden = false; });
+}
 $("ct-dc").onclick = async () => {
   try { await navigator.clipboard.writeText(C.discord); toast("Discord copiado: " + C.discord); }
   catch { toast("Me adiciona no Discord: " + C.discord); }
