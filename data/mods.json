@@ -1,56 +1,6 @@
 {
   "plugins": [
     {
-      "nome": "Loja de Itens",
-      "gratis": false,
-      "preco": "",
-      "download": "",
-      "versao": "1.0",
-      "atualizado": "26/11/2026",
-      "resumo": "Loja in-game com menu bonito: players compram itens, armas e vantagens usando moedas ganhas por kill.",
-      "descricao": "Menu de loja configurável por arquivo .ini, sem precisar mexer no código.\n\nMoedas por kill, headshot e vitória de round, com valores ajustáveis por cvar.",
-      "recursos": [
-        "Itens configuráveis por .ini",
-        "Moedas por kill e headshot",
-        "Mensagens coloridas no chat",
-        "Suporte a VIP com desconto"
-      ],
-      "comandos": [
-        "say /loja — abre o menu",
-        "amx_givecoins <nick> <qtd> — admin"
-      ],
-      "compat": "AMX Mod X 1.9+ · ReAPI",
-      "icone": "",
-      "imagens": [],
-      "exemplo": true,
-      "traducoes": {
-        "en": {
-          "nome": "Item Shop",
-          "resumo": "In-game shop with a nice menu: players buy items, weapons and perks with coins earned from kills.",
-          "descricao": "Shop menu configurable via an .ini file, no code changes needed.\n\nCoins for kills, headshots and round wins, with values adjustable by cvar.",
-          "recursos": [
-            "Items configurable via .ini",
-            "Coins for kills and headshots",
-            "Colored chat messages",
-            "VIP support with discount"
-          ],
-          "compat": ""
-        },
-        "ru": {
-          "nome": "Магазин предметов",
-          "resumo": "Внутриигровой магазин с удобным меню: игроки покупают предметы, оружие и бонусы за монеты, полученные за убийства.",
-          "descricao": "Меню магазина настраивается через .ini-файл, без правки кода.\n\nМонеты за убийства, хедшоты и победу в раунде; значения настраиваются через cvar.",
-          "recursos": [
-            "Предметы настраиваются через .ini",
-            "Монеты за убийства и хедшоты",
-            "Цветные сообщения в чате",
-            "Поддержка VIP со скидкой"
-          ],
-          "compat": ""
-        }
-      }
-    },
-    {
       "nome": "Sistema de Ping",
       "gratis": false,
       "preco": "R$ 5,00",
